@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Battleground</title>
+<link rel="icon" type="image/png" href="assets/media/favicon.png">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="tip" role="tooltip"></div>
+<div class="views">
+  <div class="stage overview" id="overview"></div>
+  <div class="mapcol">
+    <div class="stage map" id="map">
+      <!-- Overlay cu etichetele sectoarelor (coordonate in spatiul 981x693 al hartii) -->
+      <svg class="sector-labels on" id="sector-labels" viewBox="0 0 981 693" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <defs>
+          <filter id="label-glow" filterUnits="userSpaceOnUse" x="0" y="0" width="981" height="693" color-interpolation-filters="sRGB">
+            <feFlood flood-color="#000" flood-opacity="1" result="flood"/>
+            <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="blur"/>
+            <feComposite in="flood" in2="blur" operator="in" result="halo"/>
+            <feComposite in="SourceGraphic" in2="halo" operator="over"/>
+          </filter>
+        </defs>
+        <g class="sector-labels-text" filter="url(#label-glow)">
+          <text x="158.89" y="656.96">S1</text>
+          <text x="43.78" y="166.09">W1</text>
+          <text x="216.4" y="50.59">N1</text>
+          <text x="490.34" y="50.71">N2</text>
+          <text x="764.37" y="50.59">N3</text>
+          <text x="288.28" y="108.34">N4</text>
+          <text x="331.81" y="137.21">NW1</text>
+          <text x="490.34" y="137.33">NW2</text>
+          <text x="648.96" y="137.21">NW3</text>
+          <text x="403.71" y="108.23">N5</text>
+          <text x="576.82" y="108.34">N6</text>
+          <text x="692.14" y="108.34">N7</text>
+          <text x="937.72" y="166.09">E1</text>
+          <text x="937.56" y="469.39">E2</text>
+          <text x="850.93" y="166.09">E3</text>
+          <text x="850.91" y="310.46">E4</text>
+          <text x="850.93" y="454.73">E5</text>
+          <text x="43.62" y="469.39">W2</text>
+          <text x="130.1" y="166.09">W3</text>
+          <text x="130.08" y="310.46">W4</text>
+          <text x="331.57" y="353.29">HQ</text>
+          <text x="216.57" y="137.21">AT</text>
+          <text x="764.28" y="137.21">DT</text>
+          <text x="764.78" y="483.71">WT</text>
+          <text x="216.27" y="483.71">ST</text>
+          <text x="634.27" y="368.21">BA</text>
+          <text x="605.71" y="252.71">RS</text>
+          <text x="130.1" y="454.73">W5</text>
+          <text font-size="18"><tspan x="187" y="225.54">W</tspan><tspan x="187" y="247.54">6</tspan></text>
+          <text font-size="18"><tspan x="187" y="355.54">W</tspan><tspan x="187" y="377.54">7</tspan></text>
+          <text font-size="18"><tspan x="793" y="225.54">E</tspan><tspan x="793" y="247.54">6</tspan></text>
+          <text font-size="18"><tspan x="793" y="355.54">E</tspan><tspan x="793" y="377.54">7</tspan></text>
+          <text font-size="18"><tspan x="216" y="214.54">W</tspan><tspan x="216" y="236.54">W</tspan><tspan x="216" y="258.54">1</tspan></text>
+          <text font-size="18"><tspan x="764" y="214.54">E</tspan><tspan x="764" y="236.54">W</tspan><tspan x="764" y="258.54">1</tspan></text>
+          <text font-size="18"><tspan x="764" y="344.54">E</tspan><tspan x="764" y="366.54">W</tspan><tspan x="764" y="388.54">2</tspan></text>
+          <text font-size="18"><tspan x="216" y="344.54">W</tspan><tspan x="216" y="366.54">W</tspan><tspan x="216" y="388.54">2</tspan></text>
+          <text x="490.54" y="656.96">S2</text>
+          <text x="822.27" y="656.96">S3</text>
+          <text x="158.64" y="570.34">S4</text>
+          <text x="317.35" y="570.34">S5</text>
+          <text x="490.47" y="570.34">S6</text>
+          <text x="663.49" y="570.34">S7</text>
+          <text x="822.27" y="570.34">S8</text>
+          <text x="288.5" y="512.59">S9</text>
+          <text x="360.86" y="483.71">SW1</text>
+          <text x="490.51" y="483.71">GATE</text>
+          <text x="620.38" y="483.71">SW2</text>
+          <text x="403.91" y="512.59">S10</text>
+          <text x="577.26" y="512.59">S11</text>
+          <text x="692.51" y="512.59">S12</text>
+        </g>
+      </svg>
+    </div>
+    <button type="button" class="sector-toggle" id="sector-toggle" aria-pressed="true" aria-controls="sector-labels">Hide sector labels</button>
+  </div>
+</div>
+<script src="assets/js/hotspots.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
